@@ -1,0 +1,63 @@
+# Base Class
+class Device:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+
+    def device_info(self):
+        return f"{self.brand} {self.model}"
+
+
+# Derived Class (Inheritance)
+class Smartphone(Device):
+    def __init__(self, brand, model, os, storage):
+        super().__init__(brand, model)  # Calling base class constructor
+        self.os = os
+        self.storage = storage
+
+    def make_call(self, number):
+        return f"Calling {number} from {self.brand} {self.model}..."
+
+    def install_app(self, app_name):
+        return f"Installing {app_name} on {self.model} running {self.os}."
+
+    def phone_info(self):
+        return f"{self.device_info()} | OS: {self.os} | Storage: {self.storage}GB"
+
+
+# Creating objects
+phone1 = Smartphone("Samsung", "Galaxy S24", "Android", 256)
+phone2 = Smartphone("Apple", "iPhone 15", "iOS", 512)
+
+# Using methods
+print(phone1.phone_info())
+print(phone1.make_call("+254712345678"))
+print(phone2.install_app("WhatsApp"))
+
+ASSIGNMENT 2
+class Animal:
+    def move(self):
+        pass   # abstract method (will be overridden)
+
+
+class Dog(Animal):
+    def move(self):
+        return "Running 🐕"
+
+
+class Bird(Animal):
+    def move(self):
+        return "Flying 🐦"
+
+
+class Fish(Animal):
+    def move(self):
+        return "Swimming 🐟"
+
+
+# Demonstrating Polymorphism
+animals = [Dog(), Bird(), Fish()]
+
+for animal in animals:
+    print(animal.move())
+
